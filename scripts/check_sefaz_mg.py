@@ -7,7 +7,9 @@ import urllib3
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-URL = "https://fazenda.gov.br"
+HOST = "www.nfe.fazenda.gov.br"
+PATH = "/portal/disponibilidade.aspx"
+URL = f"https://{HOST}{PATH}"
 OUT = Path("docs/status.json")
 HEADERS = {
     "User-Agent": (
