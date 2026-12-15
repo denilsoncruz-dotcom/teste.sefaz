@@ -3,8 +3,11 @@ import json
 from pathlib import Path
 from bs4 import BeautifulSoup
 import requests
+import urllib3
 
-URL = "https://www.nfe.fazenda.gov.br/portal/disponibilidade.aspx"
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+URL = "https://fazenda.gov.br"
 OUT = Path("docs/status.json")
 
 def map_color(img_src: str) -> str:
@@ -15,7 +18,7 @@ def map_color(img_src: str) -> str:
         return "amarelo"
     return "vermelho"
 
-resp = requests.get(URL, timeout=20)
+resp = requests.get(URL, timeout=20, verify=False)
 resp.raise_for_status()
 soup = BeautifulSoup(resp.text, "html.parser")
 
