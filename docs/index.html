@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Semáforo SEFAZ-MG</title>
+  <style>
+    body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #111827; color: #f9fafb; }
+    .box { background: #1f2937; padding: 24px 32px; border-radius: 16px; text-align: center; }
+    .semafaro { display: flex; gap: 16px; justify-content: center; margin: 20px 0; }
+    .luz { width: 44px; height: 44px; border-radius: 50%; opacity: 0.18; }
+    .ativa { opacity: 1; box-shadow: 0 0 22px currentColor; }
+    .vermelho { background: #ef4444; color: #ef4444; }
+    .amarelo { background: #f59e0b; color: #f59e0b; }
+    .verde { background: #22c55e; color: #22c55e; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>SEFAZ-MG (NF-e)</h1>
+    <div class="semafaro">
+      <div id="vermelho" class="luz vermelho"></div>
+      <div id="amarelo" class="luz amarelo"></div>
+      <div id="verde" class="luz verde"></div>
+    </div>
+    <p id="info">Carregando...</p>
+  </div>
+  <script>
+    fetch("./status.json", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        document.getElementById(d.semaforo).classList.add("ativa");
+        const hora = new Date(d.atualizado_em).toLocaleString("pt-BR");
+        document.getElementById("info").textContent =
+          `Status: ${d.semaforo.toUpperCase()} | Tempo médio: ${d.tempo_medio} | ${hora}`;
+      });
+  </script>
+</body>
+</html>
